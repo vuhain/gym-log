@@ -1,7 +1,7 @@
 // Keeps a copy of the app on the phone so it opens instantly and offline.
 // Change VERSION with every release: that is what makes phones fetch the new files.
-const VERSION = 'gym-log-2';
-const FILES = ['./', 'index.html', 'style.css', 'photos.js', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const VERSION = 'gym-log-3';
+const FILES = ['./', 'index.html', 'style.css', 'photos.js', 'foods.js', 'food.js', 'app.js', 'vendor/zxing_reader.js', 'vendor/zxing_reader.wasm', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

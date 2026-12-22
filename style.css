@@ -55,8 +55,8 @@ svg.i { width: 22px; height: 22px; display: block; fill: none; stroke: currentCo
 #bar.s b { opacity: 1 }
 #bar > div { display: flex; justify-content: flex-end }
 #bar button { pointer-events: auto }
-#nav { position: fixed; z-index: 2; inset: auto 16px calc(10px + var(--bot)); max-width: 420px; height: 62px; margin: auto; padding: 4px; border-radius: 31px; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--glass); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); box-shadow: 0 0 0 .5px var(--sep), 0 6px 24px rgb(0 0 0 / .1) }
-#nav::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 4); border-radius: 27px; background: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .12)); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .45s cubic-bezier(.3, 1.2, .4, 1) }
+#nav { position: fixed; z-index: 2; inset: auto 12px calc(10px + var(--bot)); max-width: 420px; height: 62px; margin: auto; padding: 4px; border-radius: 31px; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--glass); backdrop-filter: blur(24px) saturate(1.8); -webkit-backdrop-filter: blur(24px) saturate(1.8); box-shadow: 0 0 0 .5px var(--sep), 0 6px 24px rgb(0 0 0 / .1) }
+#nav::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 5); border-radius: 27px; background: light-dark(rgb(0 0 0 / .06), rgb(255 255 255 / .12)); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .45s cubic-bezier(.3, 1.2, .4, 1) }
 #nav button { position: relative; height: 54px; display: grid; justify-items: center; align-content: center; gap: 1px; font-size: 13px; font-weight: 500 }
 #nav button:active { opacity: 1; transform: scale(.92) }
 #nav svg { width: 25px; height: 25px }
@@ -129,9 +129,38 @@ button.li:active { opacity: 1; background: var(--fill); transition-duration: 0s 
 .cmp input { position: absolute; inset: auto 0 0; opacity: 0; pointer-events: none }
 .cmp:focus-within { outline: 2px solid var(--tint); outline-offset: 2px }
 
+/* food */
+.fbig { font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -1px }
+.fbig span { font-size: 18px; font-weight: 400; letter-spacing: 0; color: var(--dim) }
+.mt0 { display: block; height: 6px; border-radius: 3px; background: var(--fill); overflow: hidden }
+.mt0 > i { display: block; height: 100%; border-radius: 3px; background: var(--btn); transition: width .6s var(--ease) }
+.mac { margin-top: 6px }
+.mac b { font-size: 19px; letter-spacing: -.2px; white-space: nowrap }
+.mac small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--dim) }
+.mac .mt0 { height: 4px; margin: 5px 0 3px }
+.fwk { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 13px }
+.fwk button { display: grid; justify-items: center; gap: 6px; color: var(--dim); font-size: 13px }
+.fwk span { height: 56px; display: flex; align-items: end }
+.fwk i { width: 10px; border-radius: 5px; background: var(--sep); transition: height .5s var(--ease), background .2s }
+.fwk [aria-current] { color: var(--ink); font-weight: 600 }
+.fwk [aria-current] i { background: var(--btn) }
+.fsr { display: grid; grid-template-columns: 1fr 44px; gap: 8px }
+.fsr .ico { border-radius: 50%; background: var(--card); color: var(--tint) }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: -14px }
+.two .btn { min-height: 46px; background: var(--card) }
+.flist { display: grid; gap: 28px }
+.fd { padding: 0 }
+.fd .tx { min-height: 60px; padding: 10px 0 10px 16px; text-align: left }
+.fd .ico { width: 56px; height: 60px; color: var(--tint) }
+#scan > p { min-height: 44px; padding: 0 32px; text-align: center; font-size: 15px }
+.scs i { position: absolute; inset: 22% 10%; border: 2px solid #fff; border-radius: 16px; box-shadow: 0 0 0 999px rgb(0 0 0 / .4) }
+.scn { display: flex; gap: 8px; width: 100%; max-width: 420px; margin: 0 auto; padding: 0 16px }
+.scn input { flex: 1; padding: 0 16px; border-radius: 22px; background: #2c2c2f }
+.scn button { padding: 0 18px; font-weight: 600 }
+
 /* camera */
-#cam { position: fixed; inset: 0; z-index: 8; background: #000; color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: var(--top) 0 calc(12px + var(--bot)); transform: translateY(100%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s }
-#cam.on { transform: none; visibility: visible; transition: transform .4s var(--ease) }
+#cam, #scan { position: fixed; inset: 0; z-index: 8; background: #000; color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: var(--top) 0 calc(12px + var(--bot)); transform: translateY(100%); visibility: hidden; transition: transform .4s var(--ease), visibility 0s .4s }
+#cam.on, #scan.on { transform: none; visibility: visible; transition: transform .4s var(--ease) }
 .ct { min-height: 52px; display: flex; justify-content: space-between; padding: 4px 12px }
 .ct button { min-width: 44px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px }
 .stage { position: relative; flex: 0 1 auto; min-height: 0; aspect-ratio: 3 / 4; max-width: 100%; margin: 0 auto; overflow: hidden; background: #111; width: min(100%, calc((100dvh - 290px) * .75)) }

@@ -1,6 +1,6 @@
 # Gym log
 
-A minimal workout log for iPhone. It is a web app: no build step, no dependencies, no server.
+A minimal workout and food log for iPhone. It is a web app: no build step, no dependencies, no server.
 
 ## Put it online
 
@@ -16,7 +16,7 @@ Open the address in Safari, tap Share, then **Add to Home Screen**. Always open 
 
 ## Your data
 
-Workouts and progress photos are stored only on the phone. Nothing is sent anywhere, and nothing personal is in this repository. Deleting the app from the Home Screen deletes its data, so use **Settings > Save a backup** now and then. With photos the backup is an ordinary zip holding `backup.json` and the pictures. **Restore a backup** also accepts backups from the earlier claude.ai version.
+Workouts, food and progress photos are stored only on the phone. The one thing sent out is the search text or barcode, to Open Food Facts, when you look up a product, and nothing personal is in this repository. Deleting the app from the Home Screen deletes its data, so use **Settings > Save a backup** now and then. With photos the backup is an ordinary zip holding `backup.json` and the pictures. **Restore a backup** also accepts backups from the earlier claude.ai version.
 
 ## Files
 
@@ -25,8 +25,13 @@ Workouts and progress photos are stored only on the phone. Nothing is sent anywh
 | `index.html` | Page shell |
 | `style.css` | All styling |
 | `app.js` | The app |
+| `food.js` | Food log, targets, product search and barcode scanner |
+| `foods.js` | Common foods in English and Czech, with typical values |
+| `vendor/` | Barcode reader ([zxing-wasm](https://github.com/Sec-ant/zxing-wasm), MIT, built on zxing-cpp, Apache 2.0) |
 | `photos.js` | Progress photos, camera, and backups that include photos |
 | `sw.js` | Offline copy. Change `VERSION` with every release |
 | `manifest.webmanifest`, `icons/` | Home Screen name and icon |
 
 To run it locally: `python3 -m http.server`, then open http://localhost:8000.
+
+Product data comes from [Open Food Facts](https://openfoodfacts.org), available under the Open Database License.
