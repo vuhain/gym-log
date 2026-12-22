@@ -16,7 +16,7 @@ Open the address in Safari, tap Share, then **Add to Home Screen**. Always open 
 
 ## Your data
 
-Workouts are stored only on the phone. Nothing is sent anywhere, and nothing personal is in this repository. Deleting the app from the Home Screen deletes its data, so use **Settings > Save a backup** now and then. **Restore a backup** also accepts backups from the earlier claude.ai version.
+Workouts and progress photos are stored only on the phone. Nothing is sent anywhere, and nothing personal is in this repository. Deleting the app from the Home Screen deletes its data, so use **Settings > Save a backup** now and then. With photos the backup is an ordinary zip holding `backup.json` and the pictures. **Restore a backup** also accepts backups from the earlier claude.ai version.
 
 ## Files
 
@@ -25,6 +25,7 @@ Workouts are stored only on the phone. Nothing is sent anywhere, and nothing per
 | `index.html` | Page shell |
 | `style.css` | All styling |
 | `app.js` | The app |
+| `photos.js` | Progress photos, camera, and backups that include photos |
 | `sw.js` | Offline copy. Change `VERSION` with every release |
 | `manifest.webmanifest`, `icons/` | Home Screen name and icon |
 
