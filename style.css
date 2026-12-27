@@ -256,7 +256,12 @@ textarea { display: block; padding: 14px 16px; resize: none; min-height: 72px }
 .set { display: grid; grid-template-columns: 28px 1.35fr 1fr 40px; gap: 6px; align-items: center; min-height: 52px; padding: 0 12px 0 16px }
 .set.t { grid-template-columns: 32px 1fr 44px }
 .set.c { grid-template-columns: 28px 1fr 1fr 1fr 40px; gap: 4px }
-.set .tag { color: var(--dim); font-size: 15px; text-align: left }
+.set .tag { position: relative; color: var(--dim); font-size: 14px }
+.set .tag::after { content: ""; position: absolute; inset: 0 -6px 0 -16px }
+.tag span { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--fill) }
+.sets2 { display: flex }
+.sets2 .li { flex: 1 }
+.rm { flex: none; padding: 0 16px; font-size: 15px; color: var(--dim) }
 .set.todo .nf { color: var(--dim) }
 .pg .set:not(.cur):not(.c) .nf i { display: none }
 .ck { display: grid; place-items: center }
